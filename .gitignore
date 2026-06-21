@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Datasets & Large Files
+data/processed/*
+!data/processed/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+*.csv
+*.npy
+
+# Models
+models/trained_models/*.pkl
+models/lstm/*.keras
+models/lstm/*.pkl
+models/transformers/*.keras
+*.h5
+
+# TensorBoard Logs
+models/lstm/logs/
+models/transformers/logs/
+logs/
+
+# Databases & History
+database/*.sqlite
+database/*.db
+history/*
+!history/.gitkeep
+speech.mp3
+
+# Project Specific
+scratch/

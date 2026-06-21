@@ -1,0 +1,1 @@
+# Trained LSTM model is saved here by: python -m src.training.train_lstm
