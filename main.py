@@ -20,9 +20,12 @@ from src.inference.predict import (
     run_live_translation,
     run_video_translation,
 )
-from src.inference.predict_lstm import run_lstm_live_translation
+# NOTE: LSTM and Transformer are imported lazily inside handle_choice()
+# so that a missing model or broken dependency does NOT crash the menu.
 from src.translation.translation_history import TranslationHistory
 from src.video.video_translator import VideoTranslator
+import subprocess
+import os
 
 MENU = """
 =================================
@@ -31,10 +34,13 @@ AI HAND SIGN TRANSLATOR
 
 1. Live Sign Detection (Random Forest)
 2. Live Sign Detection (LSTM Sequence)
-3. Image Translation
-4. Video Translation
-5. Translation History
-6. Exit
+3. Live Sign Detection (Transformer)
+4. Image Translation
+5. Video Translation
+6. Translation History
+7. Start Streamlit Dashboard
+8. Start API Server
+9. Exit
 """
 
 HISTORY_MENU = """
@@ -81,17 +87,34 @@ def handle_choice(choice: str) -> bool:
     """
     Execute the selected menu option.
 
-    Returns False when the application should exit (option 6).
+    Returns False when the application should exit.
     """
     if choice == "1":
         run_live_translation()
         return True
 
     if choice == "2":
-        run_lstm_live_translation()
+        try:
+            from src.inference.predict_lstm import run_lstm_live_translation
+            run_lstm_live_translation()
+        except ImportError as exc:
+            print(f"\n[LSTM] Import error — {exc}")
+        except Exception as exc:
+            print(f"\n[LSTM] ERROR — {exc}")
         return True
 
     if choice == "3":
+        try:
+            from src.inference.predict_transformer import run_transformer_live_translation
+            run_transformer_live_translation()
+        except ImportError as exc:
+            print(f"\n[Transformer] Import error — {exc}")
+            print("[Transformer] Ensure the model is trained and TransformerEncoder is defined.")
+        except Exception as exc:
+            print(f"\n[Transformer] ERROR — {exc}")
+        return True
+
+    if choice == "4":
         image_path = _prompt_path("Enter image path")
         if image_path:
             run_image_translation(image_path)
@@ -99,7 +122,7 @@ def handle_choice(choice: str) -> bool:
             print("No path provided.\n")
         return True
 
-    if choice == "4":
+    if choice == "5":
         video_path = _prompt_path("Enter video path")
         if video_path:
             mode = input("Mode: [1] Interactive  [2] Batch with subtitles (default 2): ").strip()
@@ -120,15 +143,25 @@ def handle_choice(choice: str) -> bool:
             print("No path provided.\n")
         return True
 
-    if choice == "5":
+    if choice == "6":
         _history_submenu()
         return True
+        
+    if choice == "7":
+        print("\nStarting Streamlit Dashboard...\n")
+        subprocess.Popen([sys.executable, "-m", "streamlit", "run", "frontend/streamlit_app.py"])
+        return True
+        
+    if choice == "8":
+        print("\nStarting FastAPI Server...\n")
+        subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.api.app:app", "--reload", "--port", "8000"])
+        return True
 
-    if choice == "6":
+    if choice == "9":
         print("\nThank you for using AI Hand Sign Translator. Goodbye!\n")
         return False
 
-    print("\nInvalid choice. Please enter 1, 2, 3, 4, 5, or 6.\n")
+    print("\nInvalid choice. Please enter a number between 1 and 9.\n")
     return True
 
 

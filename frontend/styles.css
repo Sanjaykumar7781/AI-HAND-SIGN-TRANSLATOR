@@ -1,0 +1,429 @@
+/* ============================================================
+   AI Hand Sign Translator — Global Design System
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+/* ── Design Tokens ────────────────────────────────────────── */
+:root {
+  --bg-primary:    #0d0f1a;
+  --bg-secondary:  #141824;
+  --bg-card:       #1a1f2e;
+  --bg-card-hover: #1f2740;
+  --border:        #2a3050;
+  --border-accent: #4fc3f7;
+
+  --text-primary:  #f0f4ff;
+  --text-muted:    #8892b0;
+  --text-caption:  #5a6880;
+
+  --accent-blue:   #4fc3f7;
+  --accent-green:  #00e676;
+  --accent-purple: #7c3aed;
+  --accent-orange: #ff9800;
+  --accent-red:    #ff5252;
+
+  --gradient-hero: linear-gradient(135deg, #4fc3f7 0%, #00e676 50%, #7c3aed 100%);
+  --gradient-card: linear-gradient(145deg, #1a1f2e, #141824);
+  --gradient-btn:  linear-gradient(135deg, #00c853, #64dd17);
+
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:  0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.5);
+  --shadow-glow-blue:  0 0 20px rgba(79,195,247,0.3);
+  --shadow-glow-green: 0 0 20px rgba(0,230,118,0.3);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Reset ───────────────────────────────────────────── */
+.stApp {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Hide default Streamlit branding */
+#MainMenu, footer, header { visibility: hidden; }
+.stDeployButton { display: none; }
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #111420 0%, #0d0f1a 100%) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] .stRadio label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+  color: var(--text-primary) !important;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.5px;
+}
+
+/* ── Hero Title ──────────────────────────────────────────── */
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  animation: fadeSlideUp 0.6s ease both;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  animation: fadeSlideUp 0.6s 0.1s ease both;
+}
+
+.page-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-hero);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+  transform: translateY(-3px);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  margin-bottom: 0.5rem;
+}
+
+.card-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Metric Cards ─────────────────────────────────────────── */
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.metric-card:hover {
+  border-color: var(--accent-green);
+  box-shadow: var(--shadow-glow-green);
+}
+
+.metric-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  display: block;
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-delta {
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  margin-top: 0.2rem;
+}
+
+/* ── Prediction Display ──────────────────────────────────── */
+.prediction-panel {
+  background: rgba(79, 195, 247, 0.06);
+  border: 2px solid var(--accent-blue);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-glow-blue);
+  animation: pulse-border 3s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: var(--shadow-glow-blue); }
+  50% { box-shadow: 0 0 32px rgba(79,195,247,0.5); }
+}
+
+.prediction-sign {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(79,195,247,0.6);
+  display: block;
+  min-height: 4rem;
+}
+
+.confidence-badge {
+  display: inline-block;
+  background: rgba(0, 230, 118, 0.15);
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  margin-top: 0.75rem;
+}
+
+.sentence-strip {
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--accent-green);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 1rem 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+  word-break: break-word;
+  box-shadow: var(--shadow-sm);
+}
+
+.sentence-placeholder {
+  color: var(--text-caption);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* ── Status Badge ─────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-online  { background: rgba(0,230,118,0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+.status-offline { background: rgba(255,82,82,0.15);  color: var(--accent-red);   border: 1px solid var(--accent-red); }
+.status-warning { background: rgba(255,152,0,0.15);  color: var(--accent-orange); border: 1px solid var(--accent-orange); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.stButton > button {
+  border-radius: var(--radius-sm) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  transition: var(--transition) !important;
+  border: none !important;
+}
+
+.stButton > button:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.12) !important;
+}
+
+.stButton > button[kind="primary"] {
+  background: var(--gradient-btn) !important;
+  color: #000 !important;
+  box-shadow: 0 4px 15px rgba(0,200,83,0.35) !important;
+}
+
+/* ── Inputs ───────────────────────────────────────────────── */
+.stTextInput input, .stSelectbox select, .stTextArea textarea {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.stTextInput input:focus, .stTextArea textarea:focus {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 0 2px rgba(79,195,247,0.2) !important;
+}
+
+/* ── Streamlit Metric Overrides ───────────────────────────── */
+[data-testid="stMetricValue"] {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-green) !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+}
+
+[data-testid="stMetricLabel"] {
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+[data-testid="stMetricDelta"] { color: var(--accent-green) !important; }
+
+/* ── Info / Warning / Error Boxes ────────────────────────── */
+.stAlert { border-radius: var(--radius-sm) !important; }
+
+/* ── Progress Bar ────────────────────────────────────────── */
+.stProgress > div > div {
+  background: var(--gradient-btn) !important;
+  border-radius: 999px !important;
+}
+
+/* ── Expander ─────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── History Entry ────────────────────────────────────────── */
+.history-entry {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.6rem;
+  transition: var(--transition);
+  border-left: 3px solid var(--accent-blue);
+}
+
+.history-entry:hover {
+  border-left-color: var(--accent-green);
+  background: var(--bg-card-hover);
+}
+
+.history-ts {
+  font-size: 0.78rem;
+  color: var(--text-caption);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.history-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+/* ── Feature Tag ─────────────────────────────────────────── */
+.feature-tag {
+  display: inline-block;
+  background: rgba(79,195,247,0.1);
+  color: var(--accent-blue);
+  border: 1px solid rgba(79,195,247,0.3);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0.2rem;
+}
+
+/* ── Tech Stack Badge ─────────────────────────────────────── */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.25rem;
+  transition: var(--transition);
+}
+
+.tech-badge:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-in { animation: fadeSlideUp 0.5s ease both; }
+
+/* ── Light Theme ──────────────────────────────────────────── */
+.light-mode .stApp { background-color: #f4f6fb !important; color: #0f172a !important; }
+.light-mode [data-testid="stSidebar"] { background: linear-gradient(180deg,#e8edf7,#f4f6fb) !important; }
+.light-mode .card { background: #ffffff; border-color: #e2e8f0; }
+.light-mode .card-title { color: #0284c7; }
+.light-mode .sentence-strip { background: #eef2ff; color: #0f172a; }
+.light-mode .prediction-panel { background: rgba(2,132,199,0.05); border-color: #0284c7; }
+.light-mode .history-entry { background: #ffffff; border-color: #e2e8f0; }
+.light-mode [data-testid="stMetricValue"] { color: #0284c7 !important; }
