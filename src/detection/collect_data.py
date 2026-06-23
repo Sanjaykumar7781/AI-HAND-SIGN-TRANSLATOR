@@ -1,48 +1,71 @@
-# src/detection/collect_data.py
+from __future__ import annotations
 
-import cv2
 import os
 
-label = input("Enter Sign Label : ").upper()
+import cv2
 
-save_dir = f"data/raw/{label}"
+CONTROL_LABELS = {"space", "del", "nothing"}
 
-os.makedirs(save_dir, exist_ok=True)
 
-cap = cv2.VideoCapture(0)
+def normalize_label(raw_label: str) -> str:
+    """Match the project's dataset naming convention."""
+    label = raw_label.strip()
+    if label.lower() in CONTROL_LABELS:
+        return label.lower()
+    return label.upper()
 
-count = 0
 
-while True:
+def main() -> None:
+    label = normalize_label(input("Enter Sign Label : "))
+    if not label:
+        print("No label provided.")
+        return
 
-    ret, frame = cap.read()
+    save_dir = f"data/raw/{label}"
+    os.makedirs(save_dir, exist_ok=True)
 
-    cv2.putText(
-        frame,
-        f"Images: {count}",
-        (10,40),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        1,
-        (0,255,0),
-        2
-    )
+    cap = cv2.VideoCapture(0)
+    if not cap.isOpened():
+        print("Could not open webcam.")
+        return
 
-    cv2.imshow("Collecting Data", frame)
+    count = 0
 
-    key = cv2.waitKey(1)
+    try:
+        while True:
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                print("Could not read frame from webcam.")
+                break
 
-    if key == ord("s"):
+            cv2.putText(
+                frame,
+                f"Images: {count}",
+                (10, 40),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                1,
+                (0, 255, 0),
+                2,
+            )
 
-        path = os.path.join(save_dir, f"{count}.jpg")
+            cv2.imshow("Collecting Data", frame)
 
-        cv2.imwrite(path, frame)
+            key = cv2.waitKey(1) & 0xFF
 
-        count += 1
+            if key == ord("s"):
+                path = os.path.join(save_dir, f"{count}.jpg")
+                if cv2.imwrite(path, frame):
+                    count += 1
+                    print(f"Saved {count}")
+                else:
+                    print(f"Could not save image: {path}")
 
-        print(f"Saved {count}")
+            elif key == ord("q"):
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
 
-    elif key == ord("q"):
-        break
 
-cap.release()
-cv2.destroyAllWindows()
+if __name__ == "__main__":
+    main()
